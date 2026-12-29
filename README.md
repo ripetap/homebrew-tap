@@ -80,3 +80,13 @@ fatext --version
 
 - **Source**: [`xu-language/fatext-cli`](https://github.com/xu-language/fatext-cli)
 - **Verification**: Verified against release `SHA256SUMS` at [`https://fatext.com/dl/SHA256SUMS`](https://fatext.com/dl/SHA256SUMS)
+
+## Release Sync Automation (`scripts/sync_release.py`)
+
+No placeholder or unverified SHA-256 digests are committed to live `Formula/` or `Casks/`. To update or add any of the 11 releasable apps (`xu`, `prompt`, `forge`, `horizon`, `xubox`, `xum`, `fatext`, `xullm`, `nexus`, `xuplay`, `xuesp`) and 6 macOS Casks (`prompt`, `forge`, `horizon`, `xubox`, `xuplay`, `xuesp`) from a published release's real `SHA256SUMS[.txt]`:
+
+```sh
+python3 scripts/sync_release.py --list
+python3 scripts/sync_release.py --app xuplay --version 0.2.0 --sums-url https://github.com/xu-language/xuplay/releases/download/v0.2.0/SHA256SUMS.txt
+python3 scripts/test_sync_release.py
+```
