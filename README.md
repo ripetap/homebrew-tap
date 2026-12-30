@@ -78,7 +78,7 @@ brew install ripetap/tap/fatext
 fatext --version
 ```
 
-- **Source**: [`nouoxu/fatext-cli`](https://github.com/nouoxu/fatext-cli)
+- **Source**: [`minrang/fatext-cli`](https://github.com/minrang/fatext-cli)
 - **Verification**: Verified against release `SHA256SUMS` at [`https://fatext.com/dl/SHA256SUMS`](https://fatext.com/dl/SHA256SUMS)
 
 ## Release Sync Automation (`scripts/sync_release.py`)

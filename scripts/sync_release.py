@@ -157,7 +157,7 @@ FORMULAS: dict[str, FormulaSpec] = {
     "fatext": FormulaSpec(
         name="fatext",
         class_name="Fatext",
-        repo="nouoxu/fatext-cli",
+        repo="minrang/fatext-cli",
         desc="Single-binary CLI client for fatext.com (E2EE messaging, MCP, P2P tunnels)",
         homepage="https://fatext.com",
         license_expr='"MIT"',
