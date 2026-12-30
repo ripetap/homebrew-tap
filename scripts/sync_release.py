@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate or update Homebrew Formulas and Casks for all 11 xu-language apps from real SHA256SUMS."""
+"""Generate or update Homebrew Formulas and Casks for all 11 ripetap/nouoxu apps from real SHA256SUMS."""
 from __future__ import annotations
 
 import argparse
@@ -45,7 +45,7 @@ FORMULAS: dict[str, FormulaSpec] = {
     "xu": FormulaSpec(
         name="xu",
         class_name="Xu",
-        repo="xu-language/xu",
+        repo="ripetap/xu",
         desc="Systems language with inferred ownership, zero GC, and M:N concurrency",
         homepage="https://xulang.org",
         license_expr=":cannot_represent",
@@ -63,12 +63,12 @@ FORMULAS: dict[str, FormulaSpec] = {
             '    end'
         ),
         test_body='assert_match version.to_s, shell_output("#{bin}/xu --version")',
-        caveats="For Homebrew-managed installations, upgrade with `brew upgrade xu-language/tap/xu` instead of `xu update`.",
+        caveats="For Homebrew-managed installations, upgrade with `brew upgrade ripetap/tap/xu` instead of `xu update`.",
     ),
     "prompt": FormulaSpec(
         name="prompt",
         class_name="Prompt",
-        repo="xu-language/prompt",
+        repo="nouoxu/prompt",
         desc="Pure-Xu GPU/framebuffer terminal emulator, DEC VT500 engine, and xush shell",
         homepage="https://prompt.xulang.org",
         license_expr='"MIT"',
@@ -88,7 +88,7 @@ FORMULAS: dict[str, FormulaSpec] = {
     "forge": FormulaSpec(
         name="forge",
         class_name="Forge",
-        repo="xu-language/forge",
+        repo="nouoxu/forge",
         desc="Pure-Xu cross-platform GPU/framebuffer code and text editor",
         homepage="https://forge.xulang.org",
         license_expr='"MIT"',
@@ -106,7 +106,7 @@ FORMULAS: dict[str, FormulaSpec] = {
     "horizon": FormulaSpec(
         name="horizon",
         class_name="Horizon",
-        repo="xu-language/horizon",
+        repo="nouoxu/horizon",
         desc="Pure-Xu cross-platform web browser engine and desktop app",
         homepage="https://horizon.xulang.org",
         license_expr='"MIT"',
@@ -124,7 +124,7 @@ FORMULAS: dict[str, FormulaSpec] = {
     "xubox": FormulaSpec(
         name="xubox",
         class_name="Xubox",
-        repo="xu-language/xubox",
+        repo="nouoxu/xubox",
         desc="Zero-GC, single-binary cross-platform container engine written in Xu",
         homepage="https://xubox.xulang.org",
         license_expr='"MIT"',
@@ -140,9 +140,9 @@ FORMULAS: dict[str, FormulaSpec] = {
     "xum": FormulaSpec(
         name="xum",
         class_name="Xum",
-        repo="xu-language/xum",
+        repo="nouoxu/xum",
         desc="GPU-first multi-core media & AI engine written in Xu",
-        homepage="https://github.com/xu-language/xum",
+        homepage="https://github.com/nouoxu/xum",
         license_expr='"MIT"',
         archive_prefix="xum",
         leading_v=True,
@@ -157,7 +157,7 @@ FORMULAS: dict[str, FormulaSpec] = {
     "fatext": FormulaSpec(
         name="fatext",
         class_name="Fatext",
-        repo="xu-language/fatext-cli",
+        repo="nouoxu/fatext-cli",
         desc="Single-binary CLI client for fatext.com (E2EE messaging, MCP, P2P tunnels)",
         homepage="https://fatext.com",
         license_expr='"MIT"',
@@ -169,7 +169,7 @@ FORMULAS: dict[str, FormulaSpec] = {
     "xullm": FormulaSpec(
         name="xullm",
         class_name="Xullm",
-        repo="xu-language/xullm",
+        repo="nouoxu/xullm",
         desc="Pure-Xu local LLM inference engine and server",
         homepage="https://xullm.xulang.org",
         license_expr='"MIT"',
@@ -185,7 +185,7 @@ FORMULAS: dict[str, FormulaSpec] = {
     "nexus": FormulaSpec(
         name="nexus",
         class_name="Nexus",
-        repo="xu-language/nexus",
+        repo="nouoxu/nexus",
         desc="Pure-Xu game and interactive graphics engine toolchain",
         homepage="https://nexus.xulang.org",
         license_expr='"MIT"',
@@ -235,7 +235,7 @@ FORMULAS: dict[str, FormulaSpec] = {
 CASKS: dict[str, CaskSpec] = {
     "prompt": CaskSpec(
         name="prompt",
-        repo="xu-language/prompt",
+        repo="nouoxu/prompt",
         app_name="Prompt.app",
         display_name="Prompt",
         desc="Pure-Xu GPU/framebuffer terminal emulator, DEC VT500 engine, and xush shell",
@@ -246,7 +246,7 @@ CASKS: dict[str, CaskSpec] = {
     ),
     "forge": CaskSpec(
         name="forge",
-        repo="xu-language/forge",
+        repo="nouoxu/forge",
         app_name="Forge.app",
         display_name="Forge",
         desc="Pure-Xu cross-platform GPU/framebuffer code and text editor",
@@ -257,7 +257,7 @@ CASKS: dict[str, CaskSpec] = {
     ),
     "horizon": CaskSpec(
         name="horizon",
-        repo="xu-language/horizon",
+        repo="nouoxu/horizon",
         app_name="Horizon.app",
         display_name="Horizon",
         desc="Pure-Xu cross-platform web browser engine and desktop app",
@@ -268,7 +268,7 @@ CASKS: dict[str, CaskSpec] = {
     ),
     "xubox": CaskSpec(
         name="xubox",
-        repo="xu-language/xubox",
+        repo="nouoxu/xubox",
         app_name="XuBox.app",
         display_name="XuBox",
         desc="Zero-GC, single-binary cross-platform container engine and desktop app",

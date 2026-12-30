@@ -1,6 +1,6 @@
 # homebrew-tap
 
-Official Homebrew tap for [`xu-language`](https://github.com/xu-language) desktop apps (`prompt`, `forge`) and CLI tools (`xu`, `xum`, `prompt`, `fatext`).
+Official Homebrew tap for [`ripetap`](https://github.com/ripetap) desktop apps (`prompt`, `forge`) and CLI tools (`xu`, `xum`, `prompt`, `fatext`).
 
 ## Desktop Apps (Casks — Recommended on macOS)
 
@@ -9,57 +9,57 @@ Install native macOS `.app` bundles into `/Applications` so you can launch direc
 ### `prompt` — 令台 Prompt Desktop Terminal Emulator (`Prompt.app`)
 
 ```sh
-brew install --cask xu-language/tap/prompt
+brew install --cask ripetap/tap/prompt
 ```
 
 - **App**: `/Applications/Prompt.app` (also links `prompt` and `xush` CLI commands)
 - **Website**: [`prompt.xulang.org`](https://prompt.xulang.org)
-- **Source**: [`xu-language/prompt`](https://github.com/xu-language/prompt)
-- **Verification**: Verified against release `SHA256SUMS.txt` at [`xu-language/prompt/releases`](https://github.com/xu-language/prompt/releases)
+- **Source**: [`nouoxu/prompt`](https://github.com/nouoxu/prompt)
+- **Verification**: Verified against release `SHA256SUMS.txt` at [`nouoxu/prompt/releases`](https://github.com/nouoxu/prompt/releases)
 
 ### `forge` — 天工 Forge Desktop Code & Text Editor (`Forge.app`)
 
 ```sh
-brew install --cask xu-language/tap/forge
+brew install --cask ripetap/tap/forge
 ```
 
 - **App**: `/Applications/Forge.app` (also links `forge` CLI command)
 - **Website**: [`forge.xulang.org`](https://forge.xulang.org)
-- **Source**: [`xu-language/forge`](https://github.com/xu-language/forge)
-- **Verification**: Verified against release `SHA256SUMS.txt` at [`xu-language/forge/releases`](https://github.com/xu-language/forge/releases)
+- **Source**: [`nouoxu/forge`](https://github.com/nouoxu/forge)
+- **Verification**: Verified against release `SHA256SUMS.txt` at [`nouoxu/forge/releases`](https://github.com/nouoxu/forge/releases)
 
 ## Formulas (CLI Tools)
 
 ### `xu` — Xu Programming Language Toolchain & Command Suite
 
 ```sh
-brew install xu-language/tap/xu
+brew install ripetap/tap/xu
 xu --version
 xu version --all
 ```
 
 - **Commands included**: `xu`, `xu-fmt`, `xu-doc`, `xu-map`, `xu-doctor`, `xu-lsp`, `xu-desktop`, `xu-phone`, `xu-native`, `xu-setup`, `xu-update`, `xu-xacp` (with bundled stdlib `src/`, `packages/`, and `xu_native.h`)
-- **Upgrade**: `brew upgrade xu-language/tap/xu` (recommended over `xu update` for Homebrew-managed installs)
-- **Source**: [`xu-language/xu`](https://github.com/xu-language/xu)
+- **Upgrade**: `brew upgrade ripetap/tap/xu` (recommended over `xu update` for Homebrew-managed installs)
+- **Source**: [`ripetap/xu`](https://github.com/ripetap/xu)
 - **Platforms**: macOS (`arm64` / `x64`), Linux (`arm64` / `x64`)
-- **Verification**: Verified against release `SHA256SUMS` at [`xu-language/xu/releases`](https://github.com/xu-language/xu/releases)
+- **Verification**: Verified against release `SHA256SUMS` at [`ripetap/xu/releases`](https://github.com/ripetap/xu/releases)
 
 ### `xum` — GPU-First Multi-Core Media & AI Engine
 
 ```sh
-brew install xu-language/tap/xum
+brew install ripetap/tap/xum
 xum --version
 xum doctor
 ```
 
-- **Source**: [`xu-language/xum`](https://github.com/xu-language/xum)
+- **Source**: [`nouoxu/xum`](https://github.com/nouoxu/xum)
 - **Platforms**: macOS (`arm64` / `x64`), Linux (`arm64` / `x64`)
-- **Verification**: Verified against release `SHA256SUMS` at [`xu-language/xum/releases`](https://github.com/xu-language/xum/releases)
+- **Verification**: Verified against release `SHA256SUMS` at [`nouoxu/xum/releases`](https://github.com/nouoxu/xum/releases)
 
 ### `prompt` (CLI-only formula for Linux / headless)
 
 ```sh
-brew install xu-language/tap/prompt
+brew install ripetap/tap/prompt
 prompt --version
 prompt --smoke
 xush --version
@@ -68,17 +68,17 @@ xush --version
 - **Commands included**: `prompt`, `xush` (with bundled `assets/` fonts/icons and default `config.xun`)
 - **License**: MIT License
 - **Website**: [`prompt.xulang.org`](https://prompt.xulang.org)
-- **Source**: [`xu-language/prompt`](https://github.com/xu-language/prompt)
+- **Source**: [`nouoxu/prompt`](https://github.com/nouoxu/prompt)
 - **Platforms**: macOS (`arm64` / `x64`), Linux (`arm64` / `x64`)
 
 ### `fatext` — Single-Binary CLI Client for `fatext.com`
 
 ```sh
-brew install xu-language/tap/fatext
+brew install ripetap/tap/fatext
 fatext --version
 ```
 
-- **Source**: [`xu-language/fatext-cli`](https://github.com/xu-language/fatext-cli)
+- **Source**: [`nouoxu/fatext-cli`](https://github.com/nouoxu/fatext-cli)
 - **Verification**: Verified against release `SHA256SUMS` at [`https://fatext.com/dl/SHA256SUMS`](https://fatext.com/dl/SHA256SUMS)
 
 ## Release Sync Automation (`scripts/sync_release.py`)
