@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Offline fixture test for scripts/sync_release.py + ruby -c syntax check on all formulas & casks."""
+"""Offline fixture test for scripts/sync_release.py + ruby -c syntax check on Formula/xu.rb."""
 from __future__ import annotations
 
 import hashlib
@@ -23,56 +23,47 @@ def ruby_check(path: Path) -> None:
 
 
 def main() -> int:
-    assert len(sr.FORMULAS) == 11, f"expected 11 formulas, got {len(sr.FORMULAS)}"
-    assert len(sr.CASKS) == 6, f"expected 6 casks, got {len(sr.CASKS)}"
+    assert list(sr.FORMULAS.keys()) == ["xu"], f"expected ['xu'], got {list(sr.FORMULAS.keys())}"
+    assert len(sr.CASKS) == 0, f"expected 0 casks, got {len(sr.CASKS)}"
 
-    with tempfile.TemporaryDirectory(prefix="brew-tap-test-") as td:
+    with tempfile.TemporaryDirectory(prefix="ripetap-brew-tap-test-") as td:
         out = Path(td)
         ver = "1.2.3"
-        lines: list[str] = []
-        for name, spec in sr.FORMULAS.items():
-            vtag = f"v{ver}" if spec.leading_v else ver
-            for tgt in sr.TARGETS:
-                fn = f"{spec.archive_prefix}-{vtag}-{tgt}.tar.gz"
-                lines.append(f"{fake_sha(fn)}  {fn}")
-        for name, cspec in sr.CASKS.items():
-            for arch in ("arm64", "x64"):
-                fn = cspec.asset_template.format(version=ver, arch=arch)
-                lines.append(f"{fake_sha(fn)}  {fn}")
-        sums_file = out / "SHA256SUMS.txt"
+        spec = sr.FORMULAS["xu"]
+        vtag = f"v{ver}" if spec.leading_v else ver
+        lines = []
+        for tgt in sr.TARGETS:
+            fn = f"{spec.archive_prefix}-{vtag}-{tgt}.tar.gz"
+            lines.append(f"{fake_sha(fn)}  {fn}")
+        sums_file = out / "SHA256SUMS"
         sums_file.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
-        for name in sr.FORMULAS:
-            subprocess.run(
-                [
-                    sys.executable,
-                    str(ROOT / "scripts" / "sync_release.py"),
-                    "--app", name,
-                    "--version", ver,
-                    "--sums-file", str(sums_file),
-                    "--out-dir", str(out),
-                    "--kind", "both",
-                ],
-                check=True,
-                capture_output=True,
-                text=True,
-            )
+        subprocess.run(
+            [
+                sys.executable,
+                str(ROOT / "scripts" / "sync_release.py"),
+                "--app", "xu",
+                "--version", ver,
+                "--sums-file", str(sums_file),
+                "--out-dir", str(out),
+            ],
+            check=True,
+            capture_output=True,
+            text=True,
+        )
 
         gen_formulas = sorted((out / "Formula").glob("*.rb"))
-        gen_casks = sorted((out / "Casks").glob("*.rb"))
-        assert len(gen_formulas) == 11, len(gen_formulas)
-        assert len(gen_casks) == 6, len(gen_casks)
-        for p in gen_formulas + gen_casks:
-            ruby_check(p)
+        assert len(gen_formulas) == 1, len(gen_formulas)
+        ruby_check(gen_formulas[0])
 
         # Fail-closed: missing digest must exit non-zero
-        bad_sums = out / "BAD_SUMS.txt"
+        bad_sums = out / "BAD_SUMS"
         bad_sums.write_text(f"{fake_sha('other')}  unrelated.tar.gz\n", encoding="utf-8")
         r_miss = subprocess.run(
             [
                 sys.executable,
                 str(ROOT / "scripts" / "sync_release.py"),
-                "--app", "xuplay", "--version", ver,
+                "--app", "xu", "--version", ver,
                 "--sums-file", str(bad_sums), "--out-dir", str(out),
             ],
             capture_output=True, text=True,
@@ -80,25 +71,25 @@ def main() -> int:
         assert r_miss.returncode != 0 and "Missing valid SHA-256" in (r_miss.stdout + r_miss.stderr)
 
         # Fail-closed: zero placeholder digest refused
-        zero_sums = out / "ZERO_SUMS.txt"
-        zero_sums.write_text(f"{'0' * 64}  xuplay-{ver}-macos-arm64.tar.gz\n", encoding="utf-8")
+        zero_sums = out / "ZERO_SUMS"
+        zero_sums.write_text(f"{'0' * 64}  xu-v{ver}-macos-arm64.tar.gz\n", encoding="utf-8")
         r_zero = subprocess.run(
             [
                 sys.executable,
                 str(ROOT / "scripts" / "sync_release.py"),
-                "--app", "xuplay", "--version", ver,
+                "--app", "xu", "--version", ver,
                 "--sums-file", str(zero_sums), "--out-dir", str(out),
             ],
             capture_output=True, text=True,
         )
         assert r_zero.returncode != 0 and "Placeholder zero" in (r_zero.stdout + r_zero.stderr)
 
-    # Also syntax-check all existing live Formula & Cask files
-    live = sorted((ROOT / "Formula").glob("*.rb")) + sorted((ROOT / "Casks").glob("*.rb"))
-    for p in live:
-        ruby_check(p)
+    # Syntax-check live Formula/xu.rb
+    live = sorted((ROOT / "Formula").glob("*.rb"))
+    assert [p.name for p in live] == ["xu.rb"], live
+    ruby_check(live[0])
 
-    print(f"[HOMEBREW-TAP SYNC TESTS] PASS (11 formulas + 6 casks + {len(live)} live files)")
+    print("[RIPETAP HOMEBREW-TAP SYNC TESTS] PASS (1 formula (xu) + 0 casks + 1 live file)")
     return 0
 
 
