@@ -4,30 +4,30 @@
 class Xu < Formula
   desc "Systems language with inferred ownership, zero GC, and M:N concurrency"
   homepage "https://xulang.org"
-  version "0.21.3"
+  version "0.21.4"
   license :cannot_represent
 
   on_macos do
     on_arm do
-      url "https://github.com/ripetap/xu/releases/download/v0.21.3/xu-v0.21.3-macos-arm64.tar.gz"
-      sha256 "cb69af877ad0dd361e52cd46d344a029bcec417fd5fd6b4c13fd505433c0041a"
+      url "https://github.com/ripetap/xu/releases/download/v0.21.4/xu-v0.21.4-macos-arm64.tar.gz"
+      sha256 "0623a86b59c5f0c62b978b7a6be4de53f119bcd028038f2ba09a4375f18a002a"
     end
 
     on_intel do
-      url "https://github.com/ripetap/xu/releases/download/v0.21.3/xu-v0.21.3-macos-x64.tar.gz"
-      sha256 "518bbe022c4af407f33960f7f218a657ba0899c9b7580757edf202ead7baab8a"
+      url "https://github.com/ripetap/xu/releases/download/v0.21.4/xu-v0.21.4-macos-x64.tar.gz"
+      sha256 "57ed85e035d4db0af5079ad5d2c6aa4c09033ac9c27891fa15b40bc21d13eb1c"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/ripetap/xu/releases/download/v0.21.3/xu-v0.21.3-linux-arm64.tar.gz"
-      sha256 "c64bfad35d94407e75a62c85d6c1a68ebd5b1762470664548c733726a325f38a"
+      url "https://github.com/ripetap/xu/releases/download/v0.21.4/xu-v0.21.4-linux-arm64.tar.gz"
+      sha256 "0b114361f4e71a4cb3c01982ffb58c8f52b20317ffa7b2eebb576d31dbb53f01"
     end
 
     on_intel do
-      url "https://github.com/ripetap/xu/releases/download/v0.21.3/xu-v0.21.3-linux-x64.tar.gz"
-      sha256 "b91ba325d7b9227bef3dc9a8859b1a8dc3f0958ea0ee0029cafa84a783706ed3"
+      url "https://github.com/ripetap/xu/releases/download/v0.21.4/xu-v0.21.4-linux-x64.tar.gz"
+      sha256 "23ed135918f96dd07747a0e830c30146dbc6fde7ec9700721304800658ecd5e6"
     end
   end
 
