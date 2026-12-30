@@ -24,6 +24,6 @@ No placeholder or unverified SHA-256 digests are committed to live `Formula/`. T
 
 ```sh
 python3 scripts/sync_release.py --list
-python3 scripts/sync_release.py --app xu --version 0.21.4 --sums-url https://github.com/ripetap/xu/releases/download/v0.21.4/SHA256SUMS
+python3 scripts/sync_release.py --app xu --version 0.21.7 --sums-url https://github.com/ripetap/xu/releases/download/v0.21.7/SHA256SUMS
 python3 scripts/test_sync_release.py
 ```
